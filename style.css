@@ -1,87 +1,206 @@
-* {
+:root{
+    --text-color: #1a1c20;
+    --link-color: #4a76ee;
+    --background-color: #eeeff1;
+}
+
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
-body {
-    background: #fdfdfd;
-    color: #333;
+html{
+    scroll-behavior: smooth;
 }
 
-nav {
+body{
+    font-family: "Poppins", sans-serif;
+    background-color: var(--background-color);
+}
+
+a{
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+/*NAVBAR*/
+nav{
     display: flex;
     justify-content: space-between;
-    padding: 20px 50px;
-    background: #5a4fcf;
-    color: white;
-    position: fixed;
-    width: 100%;
-    top: 0;
+    align-items: center;
+    padding: 0 50px;
+    height: 80px;
+}
+nav .left a{
+    color: var(--text-color);
+    font-size: 22px;
+    font-weight: 600;
 }
 
-nav .logo {
-    font-size: 24px;
-    font-weight: bold;
+nav .right a{
+    color: var(--text-color);
+    margin: 0 10px;
 }
 
-nav ul {
+nav .right a:last-child{
+    color: var(--background-color);
+    background-color: var(--text-color);
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+nav .right a span{
+    margin-left: 5px;
+}
+
+.hero-section{
     display: flex;
-    list-style-type: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    margin: 50px 0;
+    margin-bottom: 100px;
+    gap: 40px;
 }
 
-nav ul li {
-    margin-left: 30px;
+.hero-section .text {
+    flex: 5;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
+.hero-section .text h2 {
+    font-size: 45px;
 }
 
-nav a:hover {
-    color: #ffe062;
+.hero-section .text .links{
+    margin-top: 25px;
 }
 
-.section {
-    padding: 100px 20px;
-    margin-top: 80px;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
+.hero-section .text .links a{
+    display: inline-block;
+    padding: 5px 10px;
+    border: 2px solid var(--link-color);
+    border-radius: 5px;
+    margin: 10px;
+    margin-bottom: 10px;
+    transform: .1s;
 }
 
+.hero-section .text .links a:hover{
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+}
 
-.home-section {
+.hero-section .headshot{
+    flex: 2;
+    display: flex;
+    justify-content: right;
+}
+
+.hero-section .headshot img{
+    width: 300px;
+    border-radius: 50%;
+}
+
+/*SECTION 2 SKILLS*/
+.skills-section{
+    padding: 0 50px;
+    margin-bottom: 100px;
+}
+
+.skills-section h2{
     text-align: center;
-    margin-top: 120px;
+    font-size: 35px;
 }
 
-.home-section h1 {
-    font-size: 40px;
-}
-
-.home-section h1 span {
-    color: #5a4fcf;
-}
-
-.home-section p {
-    margin-top: 10px;
-    font-size: 18px;
-}
-
-
-.project-box {
-    background: #f5f5ff;
-    border-left: 4px solid #5a4fcf;
-    padding: 20px;
+.skills-section .text{
+    text-align: center;
     margin-bottom: 20px;
-    border-radius: 8px;
+}
+.skills-section .cells{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.contact-section p {
-    font-size: 18px;
-    margin-top: 8px;
+.skills-section .cells .cell{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: 1.5px solid lightgrey;
+    border-radius: 5px;
+}
+ /*SECTION 4 CERTIFICATES*/
+.certificate-section{
+    padding: 0 50px;
+    margin-bottom: 100px;
+}
+
+.certificate-section h2{
+    text-align: center;
+    font-size: 35px;
+}
+
+.certificate-section .boxes{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.certificate-section .boxes .box{
+    
+}
+
+.certificate-section .boxes .box img{
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+@media (max-width: 800px){
+    /*SECTION 1 HERO*/
+    .hero-section .text h2 {
+    font-size: 35px;
+}
+}
+
+@media (max-width: 740px){
+    /*SECTION 1 HERO*/
+    .hero-section {
+    flex-direction: column-reverse;
+}
+.hero-section .headshot img{
+    width: 300px;
+}
+}
+
+@media (max-width: 650px){
+    nav{
+        padding: 0 20px;
+    }
+
+    nav .right a{
+        font-size: 22px;
+    }
+
+    nav .right a:last-child{
+        color: var(--text-color);
+        background-color: transparent;
+        padding: 0;
+    }
+
+    nav .right a span{
+        display: none;
+    }
+
+    /*SECTION 1: HERO*/
+    .hero-section {
+        padding: 0 20px;
+    }
+    .hero-section .text h2{
+        font-size: 20px;
+}
 }
